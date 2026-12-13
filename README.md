@@ -1,172 +1,391 @@
-🧾 Invoice Generator – C++ GST Billing System
 
-A professional Invoice Generator and GST Billing System developed using C++ and Object-Oriented Programming (OOP). This console-based application helps generate customer invoices, manage multiple products, calculate discounts and GST automatically, and save billing records using file handling.
+# Invoice Generator | C++ GST Billing System
 
-🚀 Features
+A console-based GST Invoice Generation and Billing Management System developed using C++ and Object-Oriented Programming (OOP). The application streamlines billing operations by managing customer information, handling multiple products, calculating discounts and GST, generating invoices, and maintaining billing records through file handling.
 
-- Customer Management: Enter customer name and mobile number.
-- Multiple Product Billing: Add multiple products to a single invoice.
-- Automatic Calculations: Calculate subtotal, discount, taxable amount, and final bill amount.
-- GST Calculation: Automatically calculate GST, CGST, and SGST.
-- Discount Management: Apply individual percentage-based discounts to products.
-- Invoice Generation: Generate professionally formatted tax invoices.
-- Unique Invoice Number: Generate an invoice number for each bill.
-- Date and Time: Automatically include invoice date and time.
-- File Handling: Save individual invoices and maintain billing history.
-- Billing History: View previously generated invoices.
-- Menu-Driven Interface: Simple console-based navigation.
+---
 
-🛠️ Technologies Used
+## Overview
 
-- Programming Language: C++
-- OOP Concepts: Classes, Objects, Encapsulation, Abstraction, Composition
-- STL: Vector, String
-- File Handling: "fstream", "ifstream", "ofstream"
-- Libraries: iostream, iomanip, string, vector, ctime, cstdlib, sstream
+The Invoice Generator is a C++ application designed to automate essential retail billing operations.
 
-📂 Project Structure
+It provides a structured billing workflow where users can enter customer details, add multiple products, calculate product-wise discounts, compute applicable GST, and generate a complete invoice.
+
+The application also supports invoice storage and billing history management using file handling.
+
+The project demonstrates the practical implementation of object-oriented design, STL containers, data processing, and file management in C++.
+
+## Features
+
+### Customer Management
+- Capture customer name and mobile number.
+- Associate customer information with generated invoices.
+
+### Product Management
+- Add multiple products to a single invoice.
+- Maintain product name, price, and quantity.
+- Calculate product-wise amounts.
+
+### Billing and Calculation
+- Automatic subtotal calculation.
+- Percentage-based discount management.
+- Taxable amount calculation.
+- Automatic final bill calculation.
+
+### GST Management
+- GST calculation based on applicable percentage.
+- CGST and SGST calculation.
+- Automatic tax breakdown in invoices.
+
+### Invoice Management
+- Generate formatted customer invoices.
+- Generate invoice numbers.
+- Include invoice date and time.
+- Display complete billing details.
+
+### File Management
+- Save generated invoice records.
+- Maintain billing history.
+- Retrieve previously stored billing information.
+- Perform file input and output operations.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | C++ |
+| Language Standard | C++11 |
+| Programming Paradigm | Object-Oriented Programming |
+| Data Structures | STL Vector |
+| Data Handling | String |
+| File Management | fstream |
+| Input/Output | iostream |
+| Formatting | iomanip |
+| Date and Time | ctime |
+| String Processing | sstream |
+| Development Environment | VS Code / C++ IDE |
+| Compiler | GCC / MinGW |
+
+### Header Files
+
+```cpp
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include <vector>
+#include <ctime>
+#include <cstdlib>
+#include <sstream>
+#include <fstream>
 ```
+
+---
+
+## System Architecture
+
+The application follows an object-oriented architecture consisting of five primary classes.
+
+| Class | Responsibility |
+|---|---|
+| Product | Product information, pricing, discounts, and GST calculations |
+| Bill | Customer information, product collection, and billing calculations |
+| Invoice | Invoice formatting, generation, and display |
+| FileManager | Invoice storage, file operations, and billing history |
+| GSTBillingSystem | Application workflow, menu management, and system control |
+
+### Class Responsibilities
+
+**1. Product Class**
+
+Manages individual product information and financial calculations.
+
+- Product details management.
+- Subtotal calculation.
+- Discount calculation.
+- Taxable amount calculation.
+- GST, CGST, and SGST calculation.
+
+**2. Bill Class**
+
+Manages customer billing information and multiple products.
+
+- Customer details.
+- Product collection using STL Vector.
+- Quantity management.
+- Total billing calculation.
+- Invoice data presentation.
+
+**3. Invoice Class**
+
+Handles invoice generation and presentation.
+
+- Invoice formatting.
+- Customer information display.
+- Product details display.
+- Tax and discount breakdown.
+- Final payable amount.
+
+**4. FileManager Class**
+
+Manages persistent invoice records.
+
+- Invoice file creation.
+- Billing history management.
+- File reading operations.
+- File writing operations.
+
+**5. GSTBillingSystem Class**
+
+Controls the overall application.
+
+- Main menu management.
+- New invoice generation.
+- Billing history access.
+- User input handling.
+- Application workflow management.
+
+---
+
+## Project Structure
+
+```text
 Invoice-Generator/
 │
 ├── main.cpp
 ├── billing_history.txt
 ├── Invoice_DM.txt
+├── LICENSE
 └── README.md
 ```
-File Description
+
+| File | Description |
+|---|---|
+| main.cpp | Main application source code |
+| billing_history.txt | Stores generated billing history |
+| Invoice_DM.txt | Stores individual invoice information |
+| LICENSE | MIT License |
+| README.md | Project documentation |
+
+Note: Billing record files may be generated during application execution.
+
+---
+
+## Billing Calculation Logic
+
+The system performs automated financial calculations for each invoice.
+
+### Calculation Example
+
+**Input:**
+
+| Parameter | Value |
+|---|---:|
+| Product Price | ₹1,000 |
+| Quantity | 2 |
+| Discount | 10% |
+| GST | 18% |
+
+**Calculation:**
+
+```text
+Subtotal          = Price × Quantity
+                  = 1000 × 2
+                  = ₹2,000.00
+
+Discount          = 2000 × 10 / 100
+                  = ₹200.00
+
+Taxable Amount    = 2000 - 200
+                  = ₹1,800.00
+
+CGST              = 1800 × 9 / 100
+                  = ₹162.00
+
+SGST              = 1800 × 9 / 100
+                  = ₹162.00
+
+Grand Total       = 1800 + 162 + 162
+                  = ₹2,124.00
 ```
-File| Description
-"main.cpp"| Main source code of the project
-"billing_history.txt"| Stores generated invoice history
-"Invoice_DM.txt"| Individual generated invoice
-"README.md"| Project documentation
+
+### Mathematical Formulas
+
+```text
+Subtotal = Price × Quantity
+
+Discount = Subtotal × Discount Rate / 100
+
+Taxable Amount = Subtotal - Discount
+
+GST Amount = Taxable Amount × GST Rate / 100
+
+CGST = GST Amount / 2
+
+SGST = GST Amount / 2
+
+Grand Total = Taxable Amount + GST Amount
 ```
-🏗️ OOP Architecture
 
-The project is organized into five classes:
+---
 
-1. Product Class
+## Installation and Configuration
 
-- Stores product information.
-- Calculates product subtotal.
-- Calculates discount.
-- Calculates taxable amount.
-- Calculates GST, CGST, and SGST.
+### Prerequisites
 
-2. Bill Class
+Ensure the following software is installed:
 
-- Stores customer information.
-- Manages multiple products using a vector.
-- Calculates total quantity and bill amount.
-- Displays the complete invoice.
+- C++ compiler (GCC / MinGW).
+- Git.
+- Visual Studio Code or another C++ IDE.
+- C++11 compatible compiler.
 
-3. Invoice Class
+### 1. Clone Repository
 
-- Generates and displays professional invoices.
-
-4. FileManager Class
-
-- Saves individual invoice files.
-- Maintains billing history.
-- Reads previously generated billing records.
-
-5. GSTBillingSystem Class
-
-- Controls the complete billing application.
-- Provides a menu-driven interface.
-- Manages invoice generation and billing history.
-
-🧮 GST Calculation Example
-
-Suppose:
+```bash
+git clone https://github.com/aasifkhancse/Invoice-Generator-.git
 ```
-- Product Rate = ₹1,000
-- Quantity = 2
-- Discount = 10%
-- GST = 18%
-```
-Calculation:
-```
-Subtotal          = ₹2,000.00
-Discount          = ₹200.00
-Taxable Amount    = ₹1,800.00
-CGST (9%)         = ₹162.00
-SGST (9%)         = ₹162.00
---------------------------------
-Grand Total       = ₹2,124.00
-```
-💻 Installation and Execution
 
-Prerequisites
+### 2. Navigate to Project Directory
 
-- C++ compiler (GCC / MinGW)
-- Visual Studio Code or any C++ IDE
-- Basic knowledge of C++
+```bash
+cd Invoice-Generator-
+```
 
-1. Clone the Repository
-```
-git clone https://github.com/aasifkhancse/Invoice-Generator.git
-```
-2. Navigate to the Project Directory
-```
-cd Invoice-Generator
-```
-3. Compile the Program
-```
+### 3. Compile Source Code
+
+```bash
 g++ -std=c++11 main.cpp -o invoice
 ```
-4. Run the Application
 
-Windows:
-```
+### 4. Execute Application
+
+**Windows**
+
+```bash
 invoice.exe
 ```
-Linux / macOS:
-```
+
+**Linux / macOS**
+
+```bash
 ./invoice
 ```
-📋 Application Menu
+
+---
+
+## Application Workflow
+
+```text
+             Application Start
+                     |
+                     v
+                Main Menu
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+       New Bill   History      Exit
+          |          |
+          v          v
+   Customer Input  Read Records
+          |
+          v
+    Product Input
+          |
+          v
+   Billing Calculation
+          |
+          v
+   Discount Calculation
+          |
+          v
+      GST Calculation
+          |
+          v
+    Invoice Generation
+          |
+          v
+    Save Billing Record
+          |
+          v
+       Complete
 ```
-================================
-       D-MART BILLING SYSTEM
-================================
+
+---
+
+## Application Menu
+
+```text
+====================================
+          D-MART BILLING SYSTEM
+====================================
+
 1. New Bill
 2. View Billing History
 3. Exit
-================================
+
+====================================
 Enter Your Choice:
 ```
-🎯 Learning Objectives
 
-This project demonstrates practical implementation of:
+---
 
-- Object-Oriented Programming in C++.
+## Core C++ Concepts Implemented
+
+This project demonstrates the following programming concepts:
+
+- Object-Oriented Programming.
 - Classes and Objects.
-- Encapsulation and Abstraction.
-- Composition and Data Management.
-- STL Vector.
+- Encapsulation.
+- Abstraction.
+- Composition.
+- Standard Template Library (STL).
+- Vector and String.
 - File Handling.
-- Mathematical calculations.
-- Menu-driven applications.
-- Real-world billing logic.
+- Input and Output Streams.
+- Mathematical Operations.
+- Date and Time Handling.
+- Modular Application Design.
+- Menu-Driven Programming.
 
-🔮 Future Improvements
+---
 
-- Search invoices by invoice number.
-- Edit and delete existing invoices.
-- Generate PDF invoices.
-- Add customer database management.
-- Add product inventory management.
-- Implement IGST calculation for interstate transactions.
-- Add persistent sequential invoice numbering.
-- Develop a graphical user interface (GUI).
+## Future Scope
 
-👨‍💻 Author
+The application can be extended with additional enterprise-level capabilities.
 
-Aasif Khan
-```
-GitHub: https://github.com/aasifkhancse
-```
-⭐ Support
+- Database integration using MySQL.
+- PDF invoice generation.
+- Customer management module.
+- Product inventory management.
+- Invoice search and filtering.
+- Invoice update and deletion.
+- CSV and Excel report generation.
+- Monthly and yearly sales analytics.
+- IGST support for interstate transactions.
+- Graphical User Interface.
+- Sequential invoice numbering.
 
-If you find this project useful, please give it a star ⭐ on GitHub!
+---
+
+## License
+
+This project is distributed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Author
+
+**Aasif Khan**
+
+GitHub Profile: [@aasifkhancse](https://github.com/aasifkhancse)
+
+Project Repository: [Invoice Generator](https://github.com/aasifkhancse/Invoice-Generator-)
+
+---
+
+**Invoice Generator — C++ GST Billing and Invoice Management System**
